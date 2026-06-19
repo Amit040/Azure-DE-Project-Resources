@@ -1,0 +1,31 @@
+
+
+CREATE TABLE watertable
+(
+    last_load VARCHAR(200)
+);
+
+select min(Date_ID) from sourcecardata
+
+INSERT INTO watertable (last_load)
+VALUES ('DT00000')
+
+SELECT * from watertable
+
+SELECT count(*) from sourcecardata
+where Date_ID > 'DT00000'
+
+
+#########Store Procedure###########
+
+CREATE PROCEDURE updatewatertable @lastload VARCHAR(200)
+AS
+BEGIN
+    --start the transaction
+    BEGIN TRANSACTION
+    --Update the Incremental columan in the table
+    UPDATE watertable
+    SET last_load = @lastload
+    COMMIT TRANSACTION
+END
+
